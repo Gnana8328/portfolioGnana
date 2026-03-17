@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mogarala Gnana Sekhar | Portfolio</title>
+  <style>
+    /* ------------------------------
+       Global Styles
+    ------------------------------ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0e0e10;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    a {
+      color: #00adb5;
+      text-decoration: none;
+    }
+
+    h1, h2, h3 {
+      color: #00adb5;
+    }
+
+    /* ------------------------------
+       Header
+    ------------------------------ */
+    header {
+      background: #111;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid #00adb5;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #00adb5;
+    }
+
+    nav a {
+      margin-left: 20px;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #eeeeee;
+    }
+
+    .resume-btn {
+      background: #00adb5;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: 0.3s ease;
+      margin-left: 15px;
+    }
+
+    .resume-btn:hover {
+      background: #06c1cc;
+      transform: scale(1.05);
+    }
+
+    /* ------------------------------
+       Hero Section
+    ------------------------------ */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #1a1a1d, #0e0e10);
+      padding: 40px 20px;
+    }
+
+    .profile-pic {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 4px solid #00adb5;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px rgba(0,173,181,0.4);
+    }
+
+    .profile-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .intro {
+      font-size: 1.8rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .intro span {
+      color: #00adb5;
+      font-weight: 700;
+    }
+
+    .role {
+      font-size: 1.2rem;
+      color: #ccc;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #00adb5;
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #06c1cc;
+      transform: scale(1.05);
+    }
+
+    /* ------------------------------
+       Sections
+    ------------------------------ */
+    section {
+      padding: 80px 60px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: #00adb5;
+    }
+
+    .section-content {
+      color: #ccc;
+      font-size: 1.1rem;
+    }
+
+    /* ------------------------------
+       Skills Section
+    ------------------------------ */
+    .skills-category {
+      margin-bottom: 40px;
+    }
+
+    .skills-category h3 {
+      color: #00adb5;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .skill {
+      background: #1a1a1d;
+      padding: 15px 25px;
+      border-radius: 8px;
+      border: 1px solid #00adb5;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .skill:hover {
+      background: #00adb5;
+      color: #111;
+      transform: scale(1.05);
+    }
+
+    /* ------------------------------
+       Projects
+    ------------------------------ */
+    .project-card {
+      background: #1a1a1d;
+      border-left: 4px solid #00adb5;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      background: #00adb5;
+      color: #111;
+    }
+
+    .project-logo {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ------------------------------
+       Info Cards (Education, Certificates)
+    ------------------------------ */
+    .info-card {
+      background: #1a1a1d;
+      border-left: 4px solid #00adb5;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+    }
+
+    .info-card h3 {
+      color: #fff;
+    }
+
+    .edu-logo {
+      font-size: 2rem;
+      margin-bottom: 5px;
+      animation: bounce 3s infinite;
+    }
+
+    /* ------------------------------
+       Contact Section
+    ------------------------------ */
+    .contact-info {
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    footer {
+      background: #111;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: #aaa;
+      border-top: 2px solid #00adb5;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+      nav {
+        margin-top: 10px;
+      }
+      .intro {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Mogarala Gnana Sekhar</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Get in Touch</a>
+      <a href="Gnana .pdf" download class="resume-btn">📄 Resume</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="profile-pic">
+      <img src="profile.jpeg" alt="Gnana photo" />
+    </div>
+    <div class="intro">👋 Hi, I'm <span>Mogarala Gnana Sekhar</span></div>
+    <div class="role">I'm a Data Science Engineer</div>
+    <a href="#contact" class="btn">Get in Touch</a>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-content">
+      Hi, I'm Mogarala Gnana Sekhar, a Data Science Engineer with a strong foundation in Python, SQL, and analytical problem-solving. I am passionate about working with data to uncover insights, build predictive models, and support data-driven decision-making. I enjoy learning new technologies, exploring patterns in data, and continuously improving my skills in analytics, machine learning, and statistical thinking.
+    </p>
+  </section>
+
+  <section id="skills">
+  <h2 class="section-title">Skills</h2>
+
+  <div class="skills-container">
+    <!-- Frontend -->
+    <div class="skills-category">
+      <h3>🧠 Programming</h3>
+      <div class="skills-list">
+        <div class="skill"><img src="logos/python.png" alt="Python"> Python</div>
+        <div class="skill"><img src="logos/sql logo.png" alt="sql"> SQL</div>
+        <div class="skill"><img src="logos/java.png" alt="Java"> Java</div>
+      </div>
+    </div>
+
+    <!-- Backend -->
+    <div class="skills-category">
+      <h3>☁️ Cloud & Big Data</h3>
+      <div class="skills-list">
+        <div class="skill"><img src="logos/aws s3.png" alt="AWS S3"> AWS S3</div>
+        <div class="skill"><img src="logos/aws redshift.png" alt="AWS Redshift"> AWS Redshift</div>
+        <div class="skill"><img src="logos/aws glue.png" alt="AWS Glue"> AWS Glue</div>
+      </div>
+    </div>
+
+    <!-- Databases -->
+    <div class="skills-category">
+      <h3>💾 Databases</h3>
+      <div class="skills-list">
+        <div class="skill"><img src="logos/mysql.png" alt="MySQL"> MySQL</div>
+        <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" alt="SQLite"> SQLite</div>
+        <div class="skill"><img src="logos/postgre sql.png" alt="PostgreSQL"> PostgreSQL</div>
+        <div class="skill"><img src="logos/mondodb.png" alt="MongoDB"> MongoDB</div>
+      </div>
+    </div>
+
+    <!-- Tools -->
+    <div class="skills-category">
+      <h3>🧰 Tools</h3>
+      <div class="skills-list">
+        <div class="skill"><img src="logos/github.png" alt="GitHub"> GitHub</div>
+        <div class="skill"><img src="logos/vs code logo.jpg" alt="VS Code"> VS Code</div>
+        <div class="skill"><img src="logos/cmd.png" alt="CMD"> CMD</div>
+        <div class="skill"><img src="logos/docker.png" alt="Docker"> Docker</div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Analytics & Monitoring -->
+   <div class="skills-category">
+      <h3>📊 Analytics & Monitoring</h3>
+      <div class="skills-list">
+        <div class="skill"><img src="logos/powerbi logo.jpg" alt="Power BI"> Power BI</div>
+        <div class="skill"><img src="logos/data valid.png" alt="Data Validation"> Data Validation</div>
+        <div class="skill"><img src="https://cdn-icons-png.flaticon.com/512/3665/3665923.png" alt="Logging & Monitoring"> Logging & Monitoring</div>
+        <div class="skill"><img src="" alt="Docker"> Docker</div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* Skills section animation */
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      text-align: center;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    .skills-category {
+      background: #1a1a1d;
+      border: 2px solid #00adb5;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(0,173,181,0.2);
+      transition: 0.3s ease;
+    }
+
+    .skills-category:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 25px rgba(0,173,181,0.4);
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .skill {
+      background: #222;
+      border-radius: 10px;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+      font-weight: 500;
+      transition: 0.3s;
+      animation: bounceIn 1s ease;
+    }
+
+    .skill img {
+      width: 25px;
+      height: 25px;
+      object-fit: contain;
+      transition: 0.3s;
+    }
+
+    .skill:hover {
+      background: #00adb5;
+      color: #111;
+      transform: scale(1.08);
+      box-shadow: 0 0 15px rgba(0,173,181,0.6);
+    }
+
+    .skill:hover img {
+      transform: rotate(10deg) scale(1.1);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounceIn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+  </style>
+</section>
+
+
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="project-card">
+      <div class="project-logo">🎨</div>
+      <h3>EV Cost Prediction</h3>
+      <p>“A data-driven machine learning web application that predicts electric vehicle costs using Python, SQL, and an intuitive user-friendly interface.”.</p>
+      <a href="" class="btn" target="_blank">🔗 Live Demo</a>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+
+    <div class="info-card">
+      <div class="edu-logo">🎓</div>
+      <h3>B.Tech in CSE - 80%</h3>
+      <p>MJR College of Engineering and Technology, Pileru</p>
+    </div>
+
+    <div class="info-card">
+      <div class="edu-logo">🏫</div>
+      <h3>Intermediate - 75%</h3>
+      <p>C.V.R.M Junior College, Tirupati</p>
+    </div>
+
+    <div class="info-card">
+      <div class="edu-logo">📘</div>
+      <h3>SSC - 98%</h3>
+      <p>Vjaya High School, Damalacheruvu</p>
+    </div>
+  </section>
+
+  <section id="certificates">
+  <h2 class="section-title">Certificates</h2>
+  <div class="certificates-grid">
+    <!-- Certificate 1 -->
+    <a href="web void.pdf" download class="certificate-card">
+      <div class="cert-logo">🏆</div>
+      <h3>Webvoid Technologies</h3>
+      <p>Python Certification</p>
+    </a>
+
+    <!-- Certificate 2 -->
+    <a href="skill Dzire.pdf" download class="certificate-card">
+      <div class="cert-logo">📊</div>
+      <h3>Skill Dzire</h3>
+      <p>Data Analysis</p>
+    </a>
+
+    <!-- Certificate 3 -->
+    <a href="Black bucks.pdf" download class="certificate-card">
+      <div class="cert-logo">💻</div>
+      <h3>Black Bucks</h3>
+      <p>Python Course</p>
+    </a>
+
+  <style>
+    .certificates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 25px;
+      text-align: center;
+    }
+
+    .certificate-card {
+      background: #1a1a1d;
+      border: 2px solid #00adb5;
+      border-radius: 12px;
+      padding: 25px 15px;
+      color: #fff;
+      text-decoration: none;
+      transition: 0.4s ease;
+      box-shadow: 0 0 15px rgba(0,173,181,0.2);
+    }
+
+    .certificate-card:hover {
+      background: #00adb5;
+      color: #111;
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 0 25px rgba(0,173,181,0.5);
+    }
+
+    .cert-logo {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      animation: bounce 2s infinite;
+    }
+
+    .certificate-card h3 {
+      margin-bottom: 5px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .certificate-card p {
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+  </style>
+</section>
+
+
+  <section id="contact">
+  <h2 class="section-title">Get in Touch</h2>
+  <div class="contact-info">
+    <div class="contact-emoji" style="font-size: 3.5rem; animation: wave 2s infinite;">💬</div>
+    <p style="margin: 20px 0; color: #ccc;">Let's connect and build something amazing together!</p>
+
+    <div class="contact-buttons">
+      <a href="tel:+91 8328649970" class="btn">📞 Call Me</a>
+      <a href="mailto:gnanasekhar474@gmail.com" class="btn">📧 Email Me</a>
+      <a href="https://www.linkedin.com/in/gnana-sekhar-m-918126351/" target="_blank" class="btn">💼 LinkedIn</a>
+      <a href="https://github.com/Gnana8328" target="_blank" class="btn">🐙 GitHub</a>
+    </div>
+  </div>
+
+  <style>
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(15deg); }
+      75% { transform: rotate(-15deg); }
+    }
+
+    .contact-buttons {
+      margin-top: 25px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .contact-buttons .btn {
+      background: #00adb5;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .contact-buttons .btn:hover {
+      background: #06c1cc;
+      transform: scale(1.08);
+      box-shadow: 0 0 15px rgba(0,173,181,0.6);
+    }
+  </style>
+</section>
+
+
+ 
+</body>
+</html>
+
